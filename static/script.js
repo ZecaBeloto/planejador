@@ -5,8 +5,30 @@ if (!document.getElementById('grafico')) {
 } else {
 
 // ── Paletas ───────────────────────────────────────────────────
-const CORES_SIM = ['#4a8fd4','#3a9e7a','#d06040','#c8a030','#7C5CBF','#e05c8a'];
-const CORES_OBJ = ['#f0c040','#80d8a0','#80c8f0','#f09060','#c0a0f0','#f0a8c0'];
+// Paleta da marca (dourado GR primeiro); tons médios que funcionam nos dois temas.
+const CORES_SIM = ['#C8A84B','#4a8fd4','#3aa57a','#E2795C','#8a6fd1','#d9658f'];
+const CORES_OBJ = ['#b8932f','#2f9e6e','#3a7fc4','#d4683f','#7d62c9','#c9567f'];
+
+// Cores do eixo/grade vêm do tema atual (variáveis CSS).
+function coresGrafico() {
+  const cs = getComputedStyle(document.documentElement);
+  return {
+    tick: cs.getPropertyValue('--chart-tick').trim() || '#a3adbb',
+    grid: cs.getPropertyValue('--chart-grid').trim() || 'rgba(242,240,234,0.07)',
+  };
+}
+if (window.Chart) {
+  Chart.defaults.font.family = "'Poppins', system-ui, sans-serif";
+}
+document.addEventListener('temachange', () => {
+  if (!chartInst) return;
+  const c = coresGrafico();
+  ['x','y'].forEach(k => {
+    const s = chartInst.options.scales[k];
+    s.ticks.color = c.tick; s.title.color = c.tick; s.grid.color = c.grid;
+  });
+  chartInst.update('none');
+});
 
 // ── Helpers ───────────────────────────────────────────────────
 const brl = v => v.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
@@ -430,6 +452,7 @@ function renderGrafico(resultados) {
   const xMax = Math.max(...resultados.map(r=>r.labels[r.labels.length-1]));
 
   if (chartInst) chartInst.destroy();
+  const cg = coresGrafico();
   chartInst = new Chart(document.getElementById('grafico'),{
     type:'line', data:{ labels:resultados[0].labels, datasets },
     options:{
@@ -449,10 +472,10 @@ function renderGrafico(resultados) {
       },
       scales:{
         x:{ type:'linear', position:'bottom', min:xMin, max:xMax,
-            ticks:{color:'#6e6e6a',maxTicksLimit:10}, grid:{color:'rgba(255,255,255,0.04)'},
-            title:{display:true,text:'Tempo (anos)',color:'#6e6e6a',font:{size:11}} },
-        y:{ ticks:{color:'#6e6e6a',callback:v=>brl(v)}, grid:{color:'rgba(255,255,255,0.04)'},
-            title:{display:true,text:'Patrimônio acumulado',color:'#6e6e6a',font:{size:11}} }
+            ticks:{color:cg.tick,maxTicksLimit:10}, grid:{color:cg.grid},
+            title:{display:true,text:'Tempo (anos)',color:cg.tick,font:{size:11}} },
+        y:{ ticks:{color:cg.tick,callback:v=>brl(v)}, grid:{color:cg.grid},
+            title:{display:true,text:'Patrimônio acumulado',color:cg.tick,font:{size:11}} }
       }
     }
   });

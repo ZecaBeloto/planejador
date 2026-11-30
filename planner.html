@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Planejador Financeiro — Helio Beloto Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="static/style.css">
+<script src="static/tema.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js" integrity="sha384-Cs3dgUx6+jDxxuqHvVH8Onpyj2LF1gKZurLDlhqzuJmUqVYMJ0THTWpxK5Z086Zm" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js" integrity="sha384-zPzbVRXfR492Sd5D+HydTYCxxgHAfgVO8KERbLlpeH5unsmbAEXrscGUUqLZG9BM" crossorigin="anonymous"></script>
@@ -17,15 +21,18 @@
 <!-- ── Top bar ────────────────────────────────────────────── -->
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="topbar-brand">
-      <span class="topbar-name">Helio Beloto Jr</span>
-      <span class="topbar-role">Assessor de Investimentos</span>
+    <div class="brand">
+      <img class="brand-logo" src="static/img/gr-btg-logo-horizontal-branco.png" alt="GR Capital / BTG Pactual">
+      <span class="brand-sep"></span>
+      <span class="brand-text">
+        <span class="topbar-name">Helio Beloto Jr</span>
+        <span class="topbar-role">Assessor de Investimentos</span>
+      </span>
     </div>
     <div class="topbar-right">
       <span class="topbar-user" id="topbarUser"></span>
-      <button class="btn-tema" onclick="alternarTema()" id="btnTema">
-        <span class="tema-icon">☀️</span>
-        <span id="btnTemaLabel">Claro</span>
+      <button class="btn-tema" onclick="alternarTema()" id="btnTema" type="button">
+        <span class="tema-icon">☀</span><span class="tema-label">Claro</span>
       </button>
       <a href="index.html" class="btn-sair" onclick="sair(); return false;">Sair</a>
     </div>
@@ -35,6 +42,7 @@
 <!-- ── Conteúdo ───────────────────────────────────────────── -->
 <div class="app-container">
 
+  <div class="app-eyebrow">Simulador patrimonial</div>
   <h1 class="app-title">Planejador Financeiro</h1>
   <p class="subtitle">Compare múltiplos cenários de acumulação patrimonial no mesmo gráfico</p>
 
@@ -104,8 +112,6 @@
     <div class="chart-wrap"><canvas id="grafico"></canvas></div>
   </div>
 
-</div>
-
   <!-- Ferramentas -->
   <div class="card" style="margin-top:1.5rem">
     <div class="card-header">
@@ -171,8 +177,11 @@
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-left">
-      <span class="footer-name">Helio Beloto Jr</span>
-      <span class="footer-role">Assessor de Investimentos</span>
+      <img class="brand-logo" src="static/img/gr-btg-logo-horizontal-branco.png" alt="GR Capital / BTG Pactual">
+      <div class="footer-id">
+        <span class="footer-name">Helio Beloto Jr</span>
+        <span class="footer-role">Assessor de Investimentos</span>
+      </div>
     </div>
     <div class="footer-links">
       <a href="https://wa.me/5514997175510" target="_blank" class="footer-link">
@@ -189,6 +198,7 @@
       </a>
     </div>
   </div>
+  <p class="footer-note">Simulações com finalidade ilustrativa, baseadas nos parâmetros informados por você. Não constituem promessa de rentabilidade nem recomendação de investimento; rentabilidade passada não garante rentabilidade futura.</p>
 </footer>
 
 <script src="static/script.js"></script>
@@ -202,30 +212,6 @@ exigirSessao().then(function (s) {
   document.body.style.visibility = '';
   document.querySelector('.subtitle').textContent = err.message + ' Recarregue a página.';
 });
-
-// ── Toggle de tema ────────────────────────────────────────
-function aplicarTema(tema) {
-  document.documentElement.setAttribute('data-theme', tema);
-  localStorage.setItem('tema', tema);
-  const icon  = document.querySelector('.tema-icon');
-  const label = document.getElementById('btnTemaLabel');
-  if (tema === 'light') {
-    icon.textContent  = '🌙';
-    label.textContent = 'Escuro';
-  } else {
-    icon.textContent  = '☀️';
-    label.textContent = 'Claro';
-  }
-}
-
-function alternarTema() {
-  const atual = document.documentElement.getAttribute('data-theme') || 'dark';
-  aplicarTema(atual === 'dark' ? 'light' : 'dark');
-}
-
-// Carrega preferência salva
-const temaSalvo = localStorage.getItem('tema') || 'dark';
-aplicarTema(temaSalvo);
 </script>
 </body>
 </html>
